@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Message</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+      padding: 50px;
+    }
+    .hidden {
+      display: none;
+    }
+    input {
+      padding: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #333;
+    }
+    img {
+      margin-top: 20px;
+      width: 250px;
+      height: 250px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🔒 Enter the Secret Code</h2>
+  <input type="password" id="password" placeholder="Enter code">
+  <button onclick="checkPassword()">Unlock</button>
+
+  <div id="secret" class="hidden">
+    <div class="message">
+      Okay were almost done. As long as you think of our good times together you'll get through this.  
+      <br><br>
+      Remember your favorites.
+    </div>
+    <img src="Screenshot.png" alt="QR Code">
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      const secretDiv = document.getElementById("secret");
+      if (input === "08/24/25") {
+        secretDiv.classList.remove("hidden");
+      } else {
+        alert("❌ Wrong code. Try again!");
+      }
+    }
+  </script>
+</body>
+</html>
